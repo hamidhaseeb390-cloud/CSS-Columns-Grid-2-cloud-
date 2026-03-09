@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Layout Complex</title>
+<style>
+
+    .container {
+        display: grid;
+
+        /* 3 columns define karein: Sidebar fixed width aur baaki flexible */
+
+        grid-template-columns: 200px 1fr 1fr;
+        grid-template-rows: auto; /* Height contents ke mutabiq hogi */
+        gap: 15px; /* Boxes ke beech ka fasla */
+        
+        /* Layout ka Visual Map */
+        grid-template-areas: 
+            "head head head"    /* Row 1: Header pura cover karega */
+            "side c1   c1"      /* Row 2: Sidebar aur Content-1 (jo 2 columns lega) */
+            "side c2   c3"      /* Row 3: Sidebar (niche tak) aur do chote content boxes */
+            "foot foot foot";   /* Row 4: Footer pura cover karega */
+        
+        height: 100vh;
+        padding: 10px;
+    }
+
+/* Har item ko uske map area se link karein */
+
+    .header    { grid-area: head; background: #9b6dff; }
+    .sidebar   { grid-area: side; background: #3ec7b1; }
+    .content-1 { grid-area: c1;   background: #5d8aff; }
+    .content-2 { grid-area: c2;   background: #4a90e2; }
+    .content-3 { grid-area: c3;   background: #4a90e2; }
+    .footer    { grid-area: foot; background: #8e6ee6; }
+
+/* Common styling */
+    .item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-family: sans-serif;
+        border: 2px solid #000;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+    
+<div class="container">
+  <div class="item header">header</div>
+  <div class="item sidebar">sidebar</div>
+  <div class="item content-1">Content-1</div>
+  <div class="item content-2">Content-2</div>
+  <div class="item content-3">Content-3</div>
+  <div class="item footer">footer</div>
+</div>
+</body>
+</html>
